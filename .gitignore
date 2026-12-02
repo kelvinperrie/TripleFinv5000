@@ -1,0 +1,3 @@
+# Large reference PDFs (GitHub rejects files over 100 MB)
+sources/*.pdf
+sources/*.PDF
