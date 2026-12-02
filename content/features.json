@@ -1,0 +1,334 @@
+{
+  "_notes": [
+    "Filter vocabulary for the Identify page. Species list their values in the 'features' block of content/species/*.md.",
+    "Matching (REQUIREMENTS R4.7): OR within a category, AND across categories, plus 'close matches' (all but one category).",
+    "A species with NO values in a category is not excluded by that category (unknown is not 'no') - EXCEPT categories marked missing_means_no (eyes, head, fins): those list stand-out marks, so a species without the mark doesn't match.",
+    "A species' values cover all its looks (male, female, breeding male, juvenile), so it matches if any of its forms match (R4.6).",
+    "Size uses the largest body length recorded in Fricke 1994 (tip of snout to base of tail, tail fin not included). A species matches a size option if it can grow at least that big.",
+    "Values marked with a trailing '?' in a species file are unverified (e.g. taken from photos only) and still count for matching."
+  ],
+  "categories": [
+    {
+      "id": "pattern",
+      "label": "Body markings",
+      "help": "The main pattern on the sides of the body.",
+      "options": [
+        {
+          "id": "bands-full",
+          "label": "Dark bands running down the sides"
+        },
+        {
+          "id": "bands-rear-half",
+          "label": "Dark bands on the back half of the body only"
+        },
+        {
+          "id": "saddles-back",
+          "label": "Dark saddles across the back (stopping halfway down)"
+        },
+        {
+          "id": "checkerboard",
+          "label": "Neat checkerboard of dark squares"
+        },
+        {
+          "id": "net-pattern",
+          "label": "Fine net or diamond pattern"
+        },
+        {
+          "id": "side-stripe",
+          "label": "One dark stripe along the side"
+        },
+        {
+          "id": "spots",
+          "label": "Small dark spots (no bands)"
+        },
+        {
+          "id": "blue-spots",
+          "label": "Bright blue spots"
+        },
+        {
+          "id": "pale-blotches",
+          "label": "Row of pale or white blotches"
+        },
+        {
+          "id": "triangle-bars",
+          "label": "Row of dark triangles along the lower side"
+        },
+        {
+          "id": "mottled",
+          "label": "Blotchy / mottled"
+        },
+        {
+          "id": "plain",
+          "label": "Plain, no clear pattern"
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "label": "Main colour",
+      "help": "Colours look different underwater and in photos – pick the closest.",
+      "options": [
+        {
+          "id": "brown-grey",
+          "label": "Brown, grey or fawn"
+        },
+        {
+          "id": "red-orange",
+          "label": "Red or orange"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow"
+        },
+        {
+          "id": "green-olive",
+          "label": "Green or olive"
+        },
+        {
+          "id": "white-pale",
+          "label": "White or very pale"
+        },
+        {
+          "id": "black",
+          "label": "Black or almost black"
+        }
+      ]
+    },
+    {
+      "id": "eye",
+      "label": "Eyes",
+      "options": [
+        {
+          "id": "eye-blue",
+          "label": "Bright blue ring or line around the eye"
+        },
+        {
+          "id": "eye-gold",
+          "label": "Gold eyes"
+        },
+        {
+          "id": "eye-orange",
+          "label": "Orange eyes or orange around the eye"
+        }
+      ],
+      "missing_means_no": true
+    },
+    {
+      "id": "head",
+      "label": "Head",
+      "options": [
+        {
+          "id": "orange-head",
+          "label": "Plain orange head"
+        },
+        {
+          "id": "orange-blotches-head",
+          "label": "Bright orange blotches on the head"
+        },
+        {
+          "id": "blue-lines-head",
+          "label": "Light blue lines on the head"
+        },
+        {
+          "id": "dark-head",
+          "label": "Black or dark head, paler body"
+        },
+        {
+          "id": "stripe-behind-eye",
+          "label": "Dark stripe running back from the eye"
+        },
+        {
+          "id": "pointed-snout",
+          "label": "Strongly pointed snout"
+        },
+        {
+          "id": "big-head",
+          "label": "Very big, broad head"
+        },
+        {
+          "id": "bushy-eye-tentacle",
+          "label": "Bushy tentacle above the eye (close-up)"
+        },
+        {
+          "id": "no-eye-tentacle",
+          "label": "No tentacle above the eye (close-up)"
+        },
+        {
+          "id": "scaly-head",
+          "label": "Scales on top of the head (close-up)"
+        }
+      ],
+      "missing_means_no": true
+    },
+    {
+      "id": "fins",
+      "label": "Fins",
+      "help": "Triplefins have three fins along the back. The 'first dorsal fin' is the small one at the front.",
+      "options": [
+        {
+          "id": "first-dorsal-black",
+          "label": "First dorsal fin all black"
+        },
+        {
+          "id": "first-dorsal-black-spot",
+          "label": "Black spot at the back of the first dorsal fin"
+        },
+        {
+          "id": "first-dorsal-black-top",
+          "label": "Tall first dorsal fin with a black top"
+        },
+        {
+          "id": "first-dorsal-tall",
+          "label": "Tall first dorsal fin"
+        },
+        {
+          "id": "dorsals-joined",
+          "label": "First and second dorsal fins joined together"
+        },
+        {
+          "id": "fins-red",
+          "label": "Red fins"
+        },
+        {
+          "id": "fin-windows",
+          "label": "See-through 'windows' in the fins"
+        },
+        {
+          "id": "eye-spot-dorsal",
+          "label": "Dark eye-like spot on the second dorsal fin"
+        },
+        {
+          "id": "pectoral-spot",
+          "label": "Black spot with a white edge at the base of the side fin"
+        },
+        {
+          "id": "pectoral-band",
+          "label": "Black and white bands at the base of the side fin"
+        }
+      ],
+      "missing_means_no": true
+    },
+    {
+      "id": "shape",
+      "label": "Body shape",
+      "options": [
+        {
+          "id": "slender",
+          "label": "Slim, typical triplefin"
+        },
+        {
+          "id": "chunky",
+          "label": "Stout and chunky"
+        },
+        {
+          "id": "tall-flat",
+          "label": "Tall and flattened, like a leaf"
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "label": "Size of the fish you saw (not counting the tail)",
+      "type": "minimum",
+      "options": [
+        {
+          "id": "size-small",
+          "label": "Under 5 cm",
+          "min_cm": 0
+        },
+        {
+          "id": "size-medium",
+          "label": "5 to 9 cm",
+          "min_cm": 5
+        },
+        {
+          "id": "size-large",
+          "label": "Over 9 cm",
+          "min_cm": 9
+        }
+      ]
+    },
+    {
+      "id": "habitat",
+      "label": "Where you saw it",
+      "options": [
+        {
+          "id": "rock-pool",
+          "label": "Rock pool at low tide"
+        },
+        {
+          "id": "shallow-reef",
+          "label": "Shallow rocky reef or kelp"
+        },
+        {
+          "id": "walls",
+          "label": "Rock walls, overhangs or sides of big boulders"
+        },
+        {
+          "id": "exposed-surge",
+          "label": "Wave-battered, exposed coast"
+        },
+        {
+          "id": "estuary",
+          "label": "Estuary, river mouth or harbour mudflat"
+        },
+        {
+          "id": "seaweed",
+          "label": "Among seaweed or seagrass"
+        },
+        {
+          "id": "shell-gravel",
+          "label": "Shell, gravel or rubble bottom"
+        }
+      ]
+    },
+    {
+      "id": "behaviour",
+      "label": "What it was doing",
+      "options": [
+        {
+          "id": "perched",
+          "label": "Sitting still on a rock"
+        },
+        {
+          "id": "hiding",
+          "label": "Hiding under rocks or in cracks"
+        },
+        {
+          "id": "in-weed",
+          "label": "Hiding in seaweed"
+        },
+        {
+          "id": "schooling",
+          "label": "Swimming in a group, head tilted up"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "label": "Part of New Zealand",
+      "options": [
+        {
+          "id": "north-island",
+          "label": "North Island"
+        },
+        {
+          "id": "south-island",
+          "label": "South Island"
+        },
+        {
+          "id": "stewart-island",
+          "label": "Stewart Island"
+        },
+        {
+          "id": "chatham-islands",
+          "label": "Chatham Islands"
+        },
+        {
+          "id": "kermadec-islands",
+          "label": "Kermadec Islands"
+        }
+      ]
+    }
+  ]
+}

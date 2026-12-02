@@ -1,0 +1,32 @@
+[
+  {
+    "id": "S1",
+    "title": "Tripterygiid fishes of Australia, New Zealand and the Southwest Pacific Ocean (Teleostei)",
+    "authors": "Fricke, R.",
+    "year": 1994,
+    "publisher": "Koeltz Scientific Books, Königstein (Theses Zoologicae 24)",
+    "location": "sources/Fricke_R_1994_Tripterygiidae_Australia_New_Zealand_Southwest_Pacific_Knigstein.PDF",
+    "accessed": "2026-12-02",
+    "used_for": "Species descriptions, distinguishing features, habitat, depth, distribution, biology, Māori names (Kokopili, Kokopu, Hetarua)",
+    "notes": "Copyrighted; text paraphrased, figures not reproduced. Some names outdated. Colour in life not given for every species."
+  },
+  {
+    "id": "S2",
+    "title": "iNaturalist NZ – Mātaki Taiao: Tripterygiidae observations in New Zealand",
+    "authors": "iNaturalist community",
+    "url": "https://www.inaturalist.nz/observations?place_id=6803&taxon_id=81862&view=species",
+    "api": "https://api.inaturalist.org/v1/observations/species_counts?place_id=6803&taxon_id=81862",
+    "accessed": "2026-12-02",
+    "used_for": "Species list, common names, observation counts (how often seen), candidate photos and their licences",
+    "notes": "Photo licences are set per photo by each photographer – see content/images/credits.json"
+  },
+  {
+    "id": "S3",
+    "title": "World Register of Marine Species (WoRMS)",
+    "authors": "WoRMS Editorial Board",
+    "url": "https://www.marinespecies.org",
+    "api": "https://www.marinespecies.org/rest/AphiaRecordsByName/{name}",
+    "accessed": "2026-12-02",
+    "used_for": "Checking current accepted scientific names and authorities (all 24 accepted; Grahamina signata = Forsterygion gymnotum)"
+  }
+]
