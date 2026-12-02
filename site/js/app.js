@@ -55,7 +55,8 @@
       ? 'Up to about ' + s.max_body_length_cm + ' cm long, not counting the tail'
       : 'Not confirmed yet ' + UNV;
   }
-  function setTitle(t) { document.title = t ? t + ' – ' + SITE : SITE; }
+  var HOME_TITLE = document.title; // full title from index.html, kept for the home page
+  function setTitle(t) { document.title = t ? t + ' – ' + SITE : HOME_TITLE; }
   function activeCats() {
     return Object.keys(state.sel).filter(function (k) { return state.sel[k] && state.sel[k].length; });
   }
