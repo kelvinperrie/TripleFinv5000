@@ -148,6 +148,7 @@
       if (e.target.closest('[data-action="clear"]')) { state.sel = {}; update(); }
     });
     document.getElementById('results').addEventListener('click', onResultsClick);
+    document.getElementById('results').addEventListener('scroll', onResultsScroll, true); // scroll doesn't bubble
     update();
     window.scrollTo(0, state.identifyScroll || 0);
   }
@@ -232,7 +233,45 @@
     box.querySelector('#sort').addEventListener('change', function (e) { state.sort = e.target.value; renderResults(); });
   }
 
+  // ---------- card photo carousels ----------
+  function stripIndex(strip) {
+    return Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+  }
+  function syncCarousel(strip, index) {
+    var media = strip.closest('.card-media');
+    var imgs = strip.querySelectorAll('img');
+    var i = Math.min(imgs.length - 1, Math.max(0, index == null ? stripIndex(strip) : index));
+    media.querySelectorAll('.car-dots span').forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    var credit = media.querySelector('.card-credit');
+    credit.href = '#/credits/' + imgs[i].dataset.credit;
+    credit.textContent = 'Photo: ' + imgs[i].dataset.author;
+  }
+  function stepCarousel(btn) {
+    var strip = btn.closest('.card-media').querySelector('.strip');
+    var n = strip.querySelectorAll('img').length;
+    var cur = strip.dataset.target != null ? Number(strip.dataset.target) : stripIndex(strip);
+    var next = (cur + Number(btn.dataset.dir) + n) % n; // wrap around at the ends
+    strip.dataset.target = next; // remembered so quick repeated clicks don't use a mid-animation position
+    syncCarousel(strip, next);
+    strip.scrollTo({ left: next * strip.clientWidth, behavior: 'smooth' });
+  }
+  // Swiping: update the dots and credit once the scroll settles.
+  var scrollTimer = null;
+  function onResultsScroll(e) {
+    if (!e.target.classList || !e.target.classList.contains('strip')) return;
+    var strip = e.target;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () {
+      var i = stripIndex(strip);
+      if (strip.dataset.target != null && Number(strip.dataset.target) !== i) return; // button animation still running
+      delete strip.dataset.target;
+      syncCarousel(strip, i);
+    }, 150);
+  }
+
   function onResultsClick(e) {
+    var car = e.target.closest('.car-btn');
+    if (car) { stepCarousel(car); return; }
     var chip = e.target.closest('.active-filters .chip');
     if (chip) { toggleOpt(chip.dataset.cat, chip.dataset.opt); return; }
     if (e.target.closest('[data-action="clear"]')) { state.sel = {}; update(); return; }
@@ -254,17 +293,36 @@
   }
 
   function card(s, missCat) {
-    // The card is an <article> so the photo credit can be its own link (links can't be nested).
+    // The card is an <article> so the photo credit and carousel buttons can sit beside the links (links can't be nested).
+    var href = '#/species/' + s.id;
     var img = s.images[0];
-    var credit = img
-      ? '<a class="card-credit" href="#/credits/' + esc(img.id) + '" title="Photo credit and licence">Photo: ' + esc(img.author) + '</a>'
-      : '';
-    return '<article class="card"><a class="card-link" href="#/species/' + s.id + '">' + cardImage(s) +
+    var media;
+    if (!img) {
+      media = '<a class="card-img" href="' + href + '" tabindex="-1" aria-hidden="true">' + placeholder() + '</a>';
+    } else {
+      var n = s.images.length;
+      var strip = s.images.map(function (im, i) {
+        return '<img src="' + esc(im.file) + '" loading="lazy" data-credit="' + esc(im.id) + '" data-author="' + esc(im.author) +
+          '" alt="Photo ' + (i + 1) + ' of ' + n + ': ' + esc(s.common_name) + ' by ' + esc(im.author) + '">';
+      }).join('');
+      media = '<div class="card-media">' +
+        '<a class="card-img" href="' + href + '" tabindex="-1" aria-hidden="true"><div class="strip">' + strip + '</div></a>' +
+        (n > 1
+          ? '<button type="button" class="car-btn car-prev" data-dir="-1" aria-label="Previous photo of ' + esc(s.common_name) + '">‹</button>' +
+            '<button type="button" class="car-btn car-next" data-dir="1" aria-label="Next photo of ' + esc(s.common_name) + '">›</button>' +
+            '<div class="car-dots" aria-hidden="true">' + s.images.map(function (_, i) {
+              return '<span' + (i === 0 ? ' class="on"' : '') + '></span>';
+            }).join('') + '</div>'
+          : '') +
+        '<a class="card-credit" href="#/credits/' + esc(img.id) + '" title="Photo credit and licence">Photo: ' + esc(img.author) + '</a>' +
+        '</div>';
+    }
+    return '<article class="card">' + media + '<a class="card-link" href="' + href + '">' +
       '<div class="card-body"><div class="card-title">' + esc(s.common_name) + '</div>' +
       '<div class="card-sci">' + esc(s.scientific_name) + '</div>' +
       '<div class="card-key">' + s.key_feature + '</div>' +
       (missCat ? '<div class="card-miss">Doesn\'t usually match: ' + esc(catById[missCat].label) + '</div>' : '') +
-      '<div class="card-meta">' + badge(s) + '</div></div></a>' + credit + '</article>';
+      '<div class="card-meta">' + badge(s) + '</div></div></a></article>';
   }
 
   // ---------- Species page ----------

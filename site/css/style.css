@@ -80,6 +80,9 @@ main { padding-top: 20px; padding-bottom: 40px; min-height: 60vh; }
 main:focus { outline: none; }
 
 .site-footer { border-top: 1px solid var(--border); color: var(--text-muted); font-size: .9rem; padding: 20px 0 32px; }
+.github-link { display: inline-flex; padding: 6px; margin-left: -6px; border-radius: 6px; color: var(--text-muted); }
+.github-link:hover { color: var(--text); background: var(--surface-2); }
+.github-link svg { display: block; }
 
 /* Shared bits */
 .unverified {
@@ -157,10 +160,33 @@ main:focus { outline: none; }
 .card-link { display: flex; flex-direction: column; flex: 1; color: var(--text); text-decoration: none; }
 .card-link:hover { color: var(--text); }
 .card-link:focus-visible { outline-offset: -3px; }
-/* Photo credit overlaid on the bottom-left of the photo (photo is 4:3, so its height is 75% of the card width). */
+/* Card photo carousel: a horizontal scroll-snap strip (swipe on touch) plus arrow buttons. */
+.card-media { position: relative; }
+a.card-img { display: block; }
+.strip {
+  display: flex; height: 100%; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.car-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%;
+  border: 0; cursor: pointer; font: 700 22px/1 var(--font); padding: 0 0 3px;
+  background: rgba(0, 0, 0, .5); color: #fff; opacity: 0; transition: opacity .15s;
+}
+.car-prev { left: 8px; }
+.car-next { right: 8px; }
+.card:hover .car-btn, .car-btn:focus-visible { opacity: 1; }
+.car-btn:hover { background: rgba(0, 0, 0, .75); }
+@media (hover: none) { .car-btn { opacity: .85; } } /* always visible on touch screens */
+.car-dots { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 5px; pointer-events: none; }
+.car-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .55); box-shadow: 0 0 2px rgba(0, 0, 0, .6); }
+.car-dots span.on { background: #fff; }
+
+/* Photo credit overlaid on the bottom-left of the photo. */
 .card-credit {
-  position: absolute; left: 0; top: 0; margin-top: calc(75% - 26px); /* % margins are relative to card width */
-  max-width: calc(100% - 12px); padding: 3px 8px; border-radius: 0 6px 0 0;
+  position: absolute; left: 0; bottom: 0;
+  max-width: calc(100% - 60px); padding: 3px 8px; border-radius: 0 6px 0 0;
   background: rgba(0, 0, 0, .62); color: #fff; font-size: .75rem; line-height: 20px;
   text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
