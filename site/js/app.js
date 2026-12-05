@@ -120,6 +120,13 @@
       'short one near the tail. Fish often mistaken for them have a different number: the <strong>Crested Blenny</strong> has one long ' +
       'back fin, <strong>bullies</strong> have two, and <strong>weedfishes</strong> have a tall crest on the head followed by one long fin. ' +
       '<a href="#/how-to">See the fin diagram</a>.</p></details>' +
+      '<details class="tip"><summary>Why doesn\'t the colour match?</summary>' +
+      '<p>Triplefins can change colour, and males, females and young fish of the same species often look different. ' +
+      'In the <strong>breeding season</strong> males can look like a different fish altogether: ' +
+      '<a href="#/species/common-triplefin">Common Triplefin</a> males turn <strong>almost black</strong>, ' +
+      '<a href="#/species/yellow-and-black-triplefin">Yellow-and-black Triplefin</a> males go <strong>bright yellow with a black head</strong>, and ' +
+      '<a href="#/species/yaldwyns-triplefin">Yaldwyn\'s Triplefin</a> males turn <strong>orange-red with a grey head</strong>. ' +
+      'If the colour doesn\'t fit, go by the markings, fin shapes and where you saw it. The filter already includes every look a species can have.</p></details>' +
       '<div class="identify">' +
       '<button type="button" class="btn btn-primary filter-toggle" aria-controls="filters" aria-expanded="false">Filter by what you saw</button>' +
       '<aside id="filters" class="filters" aria-label="Filter by features">' +
@@ -472,6 +479,12 @@
       '<li><strong>Bullies</strong> (e.g. Common Bully, in estuaries and streams) – two fins along the back.</li>' +
       '<li><strong>Weedfishes</strong> – a tall crest-like fin on the head, then one long fin ' + UNV + '.</li>' +
       '<li><strong>Scorpionfishes and sea perch</strong> – one spiny fin along the back ' + UNV + '.</li></ul></section>' +
+      '<section><h2>Why doesn\'t the colour match?</h2><p>Triplefins can change colour, and males, females and young fish of the same species often look different. ' +
+      'In the <strong>breeding season</strong> males can look like a different fish altogether:</p><ul>' +
+      '<li><a href="#/species/common-triplefin">Common Triplefin</a> – breeding males turn <strong>dark grey to almost black</strong>, with blackish fins.</li>' +
+      '<li><a href="#/species/yellow-and-black-triplefin">Yellow-and-black Triplefin</a> – breeding males go <strong>bright yellow with a black head</strong> (about June to November).</li>' +
+      '<li><a href="#/species/yaldwyns-triplefin">Yaldwyn\'s Triplefin</a> – spawning males turn <strong>bright orange-red with a grey head</strong>.</li></ul>' +
+      '<p>If the colour doesn\'t fit, go by the markings, fin shapes and where you saw it. Each species page shows how its males, females and young fish look.</p></section>' +
       '<section><h2>Taking a photo you can identify from</h2><ul>' +
       '<li>Shoot from the <strong>side</strong>, so all three back fins, the tail and the head are in view.</li>' +
       '<li>Get a <strong>close-up of the head</strong> too – eye colour, head markings and the tentacle above the eye help a lot.</li>' +

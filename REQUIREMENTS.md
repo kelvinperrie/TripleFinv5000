@@ -112,6 +112,10 @@ triplefin fishes (family Tripterygiidae) commonly found in shallow New Zealand w
 - R4.13 An "Is it even a triplefin?" tip box explains the three separate fins along the back, and names the
   non-triplefins most often mistaken for them on iNaturalist: Crested Blenny (one long back fin), bullies
   (two back fins), weedfishes, and scorpionfish/sea perch.
+- R4.14 A "Why doesn't the colour match?" tip box (Identify page, repeated on How to use) explains that triplefins
+  change colour and that breeding males can look very different, with examples from the species content:
+  Common Triplefin (almost black), Yellow-and-black Triplefin (yellow with black head), Yaldwyn's Triplefin
+  (orange-red with grey head). (Added 2026-12-05.)
 
 ## 5. Sources & image attribution (mandatory)
 
